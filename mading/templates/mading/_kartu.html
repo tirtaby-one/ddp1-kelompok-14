@@ -1,0 +1,22 @@
+<article class="mading-kartu mading-kartu--{{ post.kategori }} {% if post.sisa_detik < 900 %}rendah{% endif %}"
+         data-sisa="{{ post.sisa_detik }}" data-total="{{ post.durasi_detik }}">
+  <div class="mading-atas">
+    <span class="mading-tag">{{ post.get_kategori_display }}</span>
+    <span class="mading-timer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="mading-timer-teks"></span>
+    </span>
+  </div>
+
+  <h3 class="mading-judul"><a href="{% url 'mading:detail' post.pk %}">{{ post.judul }}</a></h3>
+  {% if post.detail %}<p class="mading-detail">{{ post.detail|truncatechars:70 }}</p>{% endif %}
+
+  <div class="mading-bar"><i></i></div>
+
+  <div class="mading-bawah">
+    <span class="mading-harga">
+      {% if post.harga %}{% if post.kategori == "jasa" %}Mulai {% endif %}{{ post.harga_rupiah }}{% endif %}
+    </span>
+    <a class="mading-btn" href="{{ post.wa_link }}" target="_blank" rel="noopener">Hubungi</a>
+  </div>
+</article>
