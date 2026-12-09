@@ -8,7 +8,6 @@ from .models import Jastip
 
 
 def daftar(request):
-    
     posts = list(
         Jastip.objects.aktif()
         .select_related("user__profil", "diambil_oleh")

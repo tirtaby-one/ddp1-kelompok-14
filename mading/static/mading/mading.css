@@ -30,6 +30,36 @@
 .mading-judul a { color: inherit; text-decoration: none; }
 .mading-detail { margin: 0; font-size: 13px; color: var(--redup); }
 
+.mading-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    min-width: 0;
+}
+
+.mading-avatar {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: block;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.mading-avatar svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.mading-meta > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .mading-bar { height: 4px; border-radius: 4px; background: var(--warna-muda); margin: 12px 0; overflow: hidden; }
 .mading-bar i { display: block; height: 100%; width: 0; background: var(--warna); border-radius: 4px; }
 
