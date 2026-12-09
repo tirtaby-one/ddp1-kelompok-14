@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}Buat Postingan Pinjam{% endblock %}
+
+{% block page_head %}
+<div class="page-head">
+    <h1 class="page-title">Buat Postingan Pinjam</h1>
+    <p class="page-sub">Isi informasi barang yang ingin ditawarkan atau dibutuhkan.</p>
+</div>
+{% endblock %}
+
+{% block tabs %}{% endblock %}
+{% block fab %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-block">
+            Buat Postingan
+        </button>
+    </form>
+</div>
+
+<a href="{% url 'pinjam:daftar' %}" class="btn btn-block">
+    Kembali ke Daftar
+</a>
+{% endblock %}

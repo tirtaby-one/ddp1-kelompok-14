@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     'mading',
     'jastip',
     'akun',
+    'pinjam',
 ]
 
 MIDDLEWARE = [

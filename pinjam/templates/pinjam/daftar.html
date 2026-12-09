@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pinjam{% endblock %}
+
+{% block page_head %}
+<div class="page-head">
+    <h1 class="page-title">Daftar Pinjam Barang</h1>
+    <p class="page-sub">Temukan barang yang ditawarkan atau dibutuhkan.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+
+
+{% for post in daftar_pinjam %}
+    <div class="card">
+        <h2>{{ post.judul }}</h2>
+        <p>Jenis: {{ post.get_jenis_display }}</p>
+        <p>Status: {{ post.get_status_display }}</p>
+        <a href="{% url 'pinjam:detail' post.pk %}" class="btn">
+            Lihat Detail
+        </a>
+    </div>
+{% empty %}
+    <p>Belum ada postingan pinjam barang.</p>
+{% endfor %}
+
+{% endblock %}
