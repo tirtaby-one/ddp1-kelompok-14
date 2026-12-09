@@ -1,14 +1,16 @@
 <h1>Daftar Pinjam Barang</h1>
 
 <p>Temukan barang yang ditawarkan atau dibutuhkan.</p>
+<a href="{% url 'pinjam:buat' %}">+ Buat Postingan</a>
 
-{% for post in posts %}
+{% for post in daftar_pinjam %}
     <div>
         <h2>{{ post.judul }}</h2>
         <p>Jenis: {{ post.get_jenis_display }}</p>
         <p>Status: {{ post.get_status_display }}</p>
+        <a href="{% url 'pinjam:detail' post.pk %}">Lihat Detail</a>
     </div>
     <hr>
 {% empty %}
     <p>Belum ada postingan pinjam barang.</p>
-{% endfor %}
+{% endfor %}    
