@@ -16,7 +16,13 @@
         <header class="topbar">
             <a class="topbar-logo" href="/pinjam/">tolong<span>in</span></a>
             {% if user.is_authenticated %}
-                <a class="avatar" href="/saya/">{{ user.username|slice:":1"|upper }}</a>
+                <a class="avatar" href="/saya/" aria-label="Profil saya">
+                    {% if user.profil %}
+                        {% include "avatar.html" with n=user.profil.avatar %}
+                    {% else %}
+                        {% include "avatar.html" with n=1 %}
+                    {% endif %}
+                </a>
             {% else %}
                 <a class="btn-small" href="/login/">Masuk</a>
             {% endif %}
