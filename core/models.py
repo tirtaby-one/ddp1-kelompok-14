@@ -31,7 +31,7 @@ class Post(models.Model):
 
     @property
     def sisa_detik(self):
-        return max(0, int((self.expires_at - timezone.now()).total_seconds()))
+        return max(1, int((self.expires_at - timezone.now()).total_seconds()))
 
     @property
     def wa_link(self):
