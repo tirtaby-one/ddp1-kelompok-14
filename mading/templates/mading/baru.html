@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pasang di Mading{% endblock %}
+
+{% block page_head %}
+<div class="back-bar">
+  <a class="back-btn" href="{% url 'mading:daftar' %}" aria-label="Kembali">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </a>
+  <h1>Pasang di Mading Kilat</h1>
+</div>
+{% endblock %}
+
+{% block tabs %}{% endblock %}
+{% block fab %}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'mading/mading.css' %}">
+
+<form method="post" class="mading-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="mading-btn mading-btn--penuh">Pasang</button>
+</form>
+{% endblock %}
