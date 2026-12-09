@@ -1,0 +1,14 @@
+<h1>Daftar Pinjam Barang</h1>
+
+<p>Temukan barang yang ditawarkan atau dibutuhkan.</p>
+
+{% for post in posts %}
+    <div>
+        <h2>{{ post.judul }}</h2>
+        <p>Jenis: {{ post.get_jenis_display }}</p>
+        <p>Status: {{ post.get_status_display }}</p>
+    </div>
+    <hr>
+{% empty %}
+    <p>Belum ada postingan pinjam barang.</p>
+{% endfor %}

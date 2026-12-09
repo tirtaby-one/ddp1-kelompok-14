@@ -1,0 +1,13 @@
+<h1>{{ post.judul }}</h1>
+
+<p>{{ post.deskripsi }}</p>
+<p>Jenis: {{ post.get_jenis_display }}</p>
+<p>Status: {{ post.get_status_display }}</p>
+
+{% if post.status == "open" %}
+    <button type="button">Ambil</button>
+{% elif post.status == "taken" %}
+    <button type="button">Selesai</button>
+{% endif %}
+
+<button type="button">Hapus</button>

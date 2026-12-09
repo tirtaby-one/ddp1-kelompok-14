@@ -1,0 +1,10 @@
+<h1>Buat Postingan Pinjam</h1>
+
+<p>Isi informasi barang yang ingin ditawarkan atau dibutuhkan.</p>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Buat Postingan</button>
+</form>
