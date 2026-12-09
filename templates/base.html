@@ -1,26 +1,65 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Kelompok 14{% endblock %}</title>
+    <title>{% block title %}Kelompok 14{% endblock %} · Tolongin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <nav>
-        <a href="/mading/">Mading</a>
-        <a href="/pinjam/">Pinjam</a>
+    {% block nav %}
+        {% block topbar %}
+        <header class="topbar">
+            <a class="topbar-logo" href="/pinjam/">tolong<span>in</span></a>
+            {% if user.is_authenticated %}
+                <a class="avatar" href="/saya/">{{ user.username|slice:":1"|upper }}</a>
+            {% else %}
+                <a class="btn-small" href="/login/">Masuk</a>
+            {% endif %}
+        </header>
+        {% endblock %}
+
+        {% block page_head %}{% endblock %}
+
+        {% block tabs %}
+        <nav class="tabs">
+            <a href="/pinjam/" class="{% if '/pinjam/' in request.path %}active{% endif %}">Pinjam</a>
+            <a href="/jastip/" class="{% if '/jastip/' in request.path %}active{% endif %}">Jastip</a>
+            <a href="/mading/" class="{% if '/mading/' in request.path %}active{% endif %}">Mading Kilat</a>
+        </nav>
+        {% endblock %}
+
+        {% block fab %}
         {% if user.is_authenticated %}
-            <span>{{ user.username }}</span>
-            <form method="post" action="/logout/" style="display:inline">
-                {% csrf_token %}
-                <button type="submit">Keluar</button>
-            </form>
-        {% else %}
-            <a href="/login/">Masuk</a>
-            <a href="/register/">Daftar</a>
+            <a class="fab" href="{% if '/jastip/' in request.path %}/jastip/baru/{% elif '/mading/' in request.path %}/mading/baru/{% else %}/pinjam/baru/{% endif %}">+ Bikin</a>
         {% endif %}
-    </nav>
-    <main>
+        {% endblock %}
+
+        {% block bottomnav %}
+        {% if user.is_authenticated %}
+        <nav class="bottom-nav">
+            <a href="/pinjam/" class="{% if '/pinjam/' in request.path or '/jastip/' in request.path or '/mading/' in request.path %}active{% endif %}">
+                <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+                Beranda
+            </a>
+            <a href="{% if '/jastip/' in request.path %}/jastip/baru/{% elif '/mading/' in request.path %}/mading/baru/{% else %}/pinjam/baru/{% endif %}">
+                <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                Bikin
+            </a>
+            <a href="/saya/" class="{% if '/saya/' in request.path %}active{% endif %}">
+                <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                Saya
+            </a>
+        </nav>
+        {% endif %}
+        {% endblock %}
+    {% endblock %}
+
+    <main class="{% block main_class %}container{% endblock %}">
         {% block content %}{% endblock %}
     </main>
 </body>

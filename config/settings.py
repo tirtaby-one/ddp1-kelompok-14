@@ -78,6 +78,11 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/saya/'
+LOGOUT_REDIRECT_URL = '/login/'
 
 MAILERS = {
     'default': {
