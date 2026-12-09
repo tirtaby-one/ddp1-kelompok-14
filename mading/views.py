@@ -26,7 +26,7 @@ def baru(request):
         post = form.save(commit=False)
         post.user = request.user
         post.save()
-        return redirect("mading:detail", pk=post.pk)
+        return redirect("mading:daftar")
     return render(request, "mading/baru.html", {"form": form})
 
 

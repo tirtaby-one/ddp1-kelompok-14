@@ -1,15 +1,43 @@
-<html>
-    <h1>{{ post.judul }}</h1>
-    <p>{{ post.get_kategori_display }} · oleh {{ post.user }}</p>
-    <p>{{ post.detail }}</p>
-    {% if post.harga %}<p>Harga: Rp{{ post.harga }}</p>{% endif %}
-    <p>Sisa waktu: {{ post.sisa_detik }} detik</p>
-    <a href="{{ post.wa_link }}">Hubungi via WhatsApp</a>
+{% extends "base.html" %}
+{% load static %}
 
-    {% if bisa_hapus %}
-    <form method="post" action="{% url 'mading:hapus' post.pk %}">
-    {% csrf_token %}
-    <button type="submit">Hapus</button>
-    </form>
-    {% endif %}
-</html>
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mading/mading.css' %}">{% endblock %}
+
+{% block heading %}{{ post.judul }}{% endblock %}
+{% block subheading %}{{ post.get_kategori_display }} · oleh {{ post.user.get_username }}{% endblock %}
+
+{% block konten %}
+<a class="mading-kembali" href="{% url 'mading:daftar' %}">← Kembali ke Mading</a>
+
+<article class="mading-kartu mading-kartu--{{ post.kategori }} {% if post.sisa_detik < 900 %}rendah{% endif %}"
+         data-sisa="{{ post.sisa_detik }}" data-total="{{ post.durasi_detik }}" data-tetap>
+  <div class="mading-atas">
+    <span class="mading-tag">{{ post.get_kategori_display }}</span>
+    <span class="mading-timer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="mading-timer-teks"></span>
+    </span>
+  </div>
+
+  {% if post.detail %}<p class="mading-detail mading-detail--penuh">{{ post.detail|linebreaksbr }}</p>{% endif %}
+
+  <div class="mading-bar"><i></i></div>
+
+  <div class="mading-bawah">
+    <span class="mading-harga">
+      {% if post.harga %}{% if post.kategori == "jasa" %}Mulai {% endif %}{{ post.harga_rupiah }}{% endif %}
+    </span>
+    <a class="mading-btn" href="{{ post.wa_link }}" target="_blank" rel="noopener">Hubungi</a>
+  </div>
+</article>
+
+{% if bisa_hapus %}
+<form method="post" action="{% url 'mading:hapus' post.pk %}"
+      onsubmit="return confirm('Hapus postingan ini?')">
+  {% csrf_token %}
+  <button type="submit" class="mading-hapus">Hapus postingan</button>
+</form>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'mading/timer.js' %}"></script>{% endblock %}

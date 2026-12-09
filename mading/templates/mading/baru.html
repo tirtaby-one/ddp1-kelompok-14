@@ -1,8 +1,18 @@
-<html>
-    <h1>Pasang di Mading Kilat</h1>
-    <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Pasang</button>
-    </form>
-</html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mading/mading.css' %}">{% endblock %}
+
+{% block heading %}Pasang di Mading Kilat{% endblock %}
+{% block subheading %}Tayang sebentar, hilang otomatis.{% endblock %}
+{% block fab %}{% endblock %}
+
+{% block konten %}
+<a class="mading-kembali" href="{% url 'mading:daftar' %}">← Kembali ke Mading</a>
+
+<form method="post" class="mading-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="mading-btn mading-btn--penuh">Pasang</button>
+</form>
+{% endblock %}

@@ -1,18 +1,29 @@
-<html>
-    <h1>Mading Kilat</h1>
-    <a href="?">Semua</a>
-    {% for kode, nama in kategori_list %}
-    | <a href="?kategori={{ kode }}">{{ nama }}</a>
-    {% endfor %}
+{% extends "base.html" %}
+{% load static %}
 
-    {% for post in posts %}
-    <p>
-        <a href="{% url 'mading:detail' post.pk %}">{{ post.judul }}</a>
-        ({{ post.get_kategori_display }}) · sisa {{ post.sisa_detik }} detik
-    </p>
-    {% empty %}
-    <p>Belum ada postingan aktif.</p>
-    {% endfor %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mading/mading.css' %}">{% endblock %}
 
-    <a href="{% url 'mading:baru' %}">+ Bikin</a>
-</html>
+{% block heading %}Kabar kampus, jangan kelewat.{% endblock %}
+{% block subheading %}Ada yang seru, sebelum waktunya habis.{% endblock %}
+
+{% block konten %}
+<div class="mading-chips">
+  <a href="{% url 'mading:daftar' %}" class="mading-chip {% if not kategori_aktif %}aktif{% endif %}">Semua</a>
+  {% for kode, nama in kategori_list %}
+    <a href="?kategori={{ kode }}" class="mading-chip {% if kategori_aktif == kode %}aktif{% endif %}">{{ nama }}</a>
+  {% endfor %}
+</div>
+
+{% for post in posts %}
+  {% include "mading/_kartu.html" %}
+{% endfor %}
+
+<p class="mading-kosong" {% if posts %}hidden{% endif %}>Belum ada postingan aktif. Jadi yang pertama!</p>
+
+<div class="mading-info">
+  <strong>Singkat tayangnya, besar manfaatnya.</strong>
+  <span>Postingan hilang otomatis saat waktu habis.</span>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'mading/timer.js' %}"></script>{% endblock %}
