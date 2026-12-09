@@ -1,0 +1,53 @@
+<article class="card jastip-kartu {% if post.sisa_detik < 900 %}rendah{% endif %}"
+         data-sisa="{{ post.sisa_detik }}" data-total="{{ post.durasi_detik }}">
+
+  <div class="jastip-atas">
+    <span class="jastip-tag">{{ post.tempat|default:"Jastip" }}</span>
+    <span class="jastip-upah">{% if post.upah %}+{{ post.upah_rupiah }}{% else %}Tanpa upah{% endif %}</span>
+  </div>
+
+  <h3 class="jastip-judul">{{ post.judul }}</h3>
+  {% if post.detail %}<p class="jastip-catatan">{{ post.detail|truncatechars:80 }}</p>{% endif %}
+
+<div class="jastip-meta">
+  <span class="jastip-avatar">{% include "avatar.html" with n=post.user.profil.avatar %}</span>
+  <span>{{ post.user.get_full_name|default:post.user.username }}</span>
+</div>
+
+  <div class="jastip-lokasi">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span>Antar ke {{ post.lokasi }}</span>
+  </div>
+
+  <div class="jastip-waktu">
+    <span class="jastip-timer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="jastip-timer-teks"></span>
+    </span>
+    <div class="jastip-bar"><i></i></div>
+  </div>
+
+  {% if post.status == "diambil" %}
+    {% if post.saya_pengambil %}
+      <a class="btn btn-block" href="{{ post.wa_link }}" target="_blank" rel="noopener">Hubungi pemilik</a>
+    {% else %}
+      <button class="btn btn-block jastip-mati" disabled>Diambil oleh {{ post.diambil_oleh.get_username }}</button>
+    {% endif %}
+  {% elif post.bisa_ambil %}
+    <form method="post" action="{% url 'jastip:ambil' post.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-block">Aku yang beliin</button>
+    </form>
+  {% elif post.milikku %}
+    <button class="btn btn-block jastip-mati" disabled>Menunggu ada yang ambil</button>
+  {% elif not user.is_authenticated %}
+    <a class="btn btn-block" href="/login/?next=/jastip/">Masuk untuk ambil</a>
+  {% endif %}
+
+  {% if post.milikku %}
+    <form method="post" action="{% url 'jastip:hapus' post.pk %}" onsubmit="return confirm('Hapus titipan ini?')">
+      {% csrf_token %}
+      <button type="submit" class="jastip-hapus">Hapus titipanku</button>
+    </form>
+  {% endif %}
+</article>

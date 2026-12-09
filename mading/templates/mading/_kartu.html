@@ -11,6 +11,12 @@
   <h3 class="mading-judul"><a href="{% url 'mading:detail' post.pk %}">{{ post.judul }}</a></h3>
   {% if post.detail %}<p class="mading-detail">{{ post.detail|truncatechars:70 }}</p>{% endif %}
 
+<div class="mading-meta">
+  <span class="mading-avatar">{% include "avatar.html" with n=post.user.profil.avatar %}</span>
+  <span>{{ post.user.get_full_name|default:post.user.username }}</span>
+</div>
+
+
   <div class="mading-bar"><i></i></div>
 
   <div class="mading-bawah">

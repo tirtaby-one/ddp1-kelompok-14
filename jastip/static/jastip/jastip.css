@@ -1,0 +1,52 @@
+.jastip-info { background: var(--primary-soft, #E6EEFB); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: .8rem; }
+
+.jastip-atas { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.jastip-tag {
+  background: var(--primary-soft, #E6EEFB); font-size: .75rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+}
+.jastip-upah { font-size: 1.15rem; font-weight: 800; white-space: nowrap; }
+
+.jastip-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  font-size: .8rem; font-weight: 600; }
+.jastip-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  background: var(--primary-soft, #E6EEFB); flex-shrink: 0; }
+
+.jastip-lokasi { display: flex; align-items: center; gap: 6px; margin-top: 6px;
+  font-size: .8rem; color: var(--muted, #7a869f); }
+.jastip-lokasi svg { flex-shrink: 0; }
+
+.jastip-waktu { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+.jastip-timer {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  background: var(--primary-soft, #E6EEFB); font-size: .78rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+.jastip-bar { flex: 1; height: 4px; border-radius: 4px; overflow: hidden;
+  background: var(--primary-soft, #E6EEFB); }
+.jastip-bar i { display: block; height: 100%; width: 0; border-radius: 4px;
+  background: var(--primary, #7fa6e8); }
+
+.jastip-kartu.rendah .jastip-timer { background: var(--accent, #ee6a78); color: #fff; }
+.jastip-kartu.rendah .jastip-bar { background: var(--accent-soft, #fde8e6); }
+.jastip-kartu.rendah .jastip-bar i { background: var(--accent, #ee6a78); }
+
+.jastip-judul { margin: 10px 0 4px; font-size: 1rem; }
+.jastip-catatan { margin: 0 0 6px; font-size: .8rem; color: var(--muted, #7a869f); }
+
+.btn.jastip-mati, .btn.jastip-mati:hover { background: #E9EDF5; color: var(--muted, #7a869f); cursor: default; }
+.jastip-hapus { display: block; margin: 10px auto 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: .8rem; font-weight: 700; color: var(--accent, #ee6a78); }
+
+.jastip-kosong { text-align: center; color: var(--muted, #7a869f); padding: 32px 8px; }
+
+/* form bikin titipan */
+.jastip-form p { margin: 0 0 14px; }
+.jastip-form label { display: block; font-weight: 700; font-size: .8rem; margin-bottom: 6px; }
+.jastip-form input, .jastip-form select, .jastip-form textarea {
+  width: 100%; font: inherit; color: var(--text, #1f2a44); padding: 12px 14px;
+  border: 1px solid var(--border, #e1e8f5); border-radius: 14px; background: #fff;
+}
+.jastip-form textarea { min-height: 80px; }
+.jastip-form .helptext { display: block; font-size: .75rem; color: var(--muted, #7a869f); margin-top: 4px; }
+.jastip-form .errorlist { margin: 0 0 4px; padding: 0; list-style: none; color: var(--accent, #ee6a78); font-size: .78rem; }
