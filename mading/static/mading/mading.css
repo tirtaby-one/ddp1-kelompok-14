@@ -30,7 +30,7 @@
 .mading-judul a { color: inherit; text-decoration: none; }
 .mading-detail { margin: 0; font-size: 13px; color: var(--redup); }
 
-.mading-meta {
+/* .mading-meta {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -58,7 +58,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
+} */
+.mading-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  font-size: .8rem; font-weight: 600; }
+.mading-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  background: var(--primary-soft, #E6EEFB); flex-shrink: 0; }
+
 
 .mading-bar { height: 4px; border-radius: 4px; background: var(--warna-muda); margin: 12px 0; overflow: hidden; }
 .mading-bar i { display: block; height: 100%; width: 0; background: var(--warna); border-radius: 4px; }
