@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core',
     'mading',
+    'jastip',
     'akun',
 ]
 
