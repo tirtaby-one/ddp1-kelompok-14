@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Jastip{% endblock %}
+
+{% block page_head %}
+<div class="page-head">
+  <h1 class="page-title">Sekalian jalan, sekalian bantu.</h1>
+  <p class="page-sub">Titip beli, titip print, beres bareng.</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'jastip/jastip.css' %}">
+
+<p class="jastip-kosong" {% if posts %}hidden{% endif %}>Belum ada titipan aktif. Jadi yang pertama!</p>
+
+<div class="jastip-info">Upah tertera di luar harga barang, ya.</div>
+
+{% for post in posts %}
+  {% include "jastip/_kartu.html" %}
+{% endfor %}
+
+<script src="{% static 'jastip/timer.js' %}"></script>
+{% endblock %}

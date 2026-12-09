@@ -1,0 +1,27 @@
+[35makun/migrations/0002_profil_avatar.py[m[36m:[m[32m15[m[36m:[m            name='[1;31mavatar[m',
+[35makun/models.py[m[36m:[m[32m21[m[36m:[m    [1;31mavatar[m = models.PositiveSmallIntegerField(choices=PILIHAN_AVATAR, default=1)
+[35makun/templates/akun/saya.html[m[36m:[m[32m20[m[36m:[m    <div class="profile-[1;31mavatar[m" id="[1;31mavatar[m-besar">{% include "[1;31mavatar[m.html" with n=profil.[1;31mavatar[m %}</div>
+[35makun/templates/akun/saya.html[m[36m:[m[32m31[m[36m:[m    {% with pilih=request.POST.[1;31mavatar[m|default:profil.[1;31mavatar[m|stringformat:"s" %}
+[35makun/templates/akun/saya.html[m[36m:[m[32m35[m[36m:[m        <div class="[1;31mavatar[m-field">
+[35makun/templates/akun/saya.html[m[36m:[m[32m36[m[36m:[m            <p class="field-label">Pilih [1;31mavatar[m</p>
+[35makun/templates/akun/saya.html[m[36m:[m[32m37[m[36m:[m            <div class="[1;31mavatar[m-picker">
+[35makun/templates/akun/saya.html[m[36m:[m[32m38[m[36m:[m                <label class="[1;31mavatar[m-option">
+[35makun/templates/akun/saya.html[m[36m:[m[32m39[m[36m:[m                    <input type="radio" name="[1;31mavatar[m" value="1" {% if pilih == "1" %}checked{% endif %}>
+[35makun/templates/akun/saya.html[m[36m:[m[32m40[m[36m:[m                    <span class="[1;31mavatar[m-thumb">{% include "[1;31mavatar[m.html" with n=1 %}</span>
+[35makun/templates/akun/saya.html[m[36m:[m[32m42[m[36m:[m                <label class="[1;31mavatar[m-option">
+[35makun/templates/akun/saya.html[m[36m:[m[32m43[m[36m:[m                    <input type="radio" name="[1;31mavatar[m" value="2" {% if pilih == "2" %}checked{% endif %}>
+[35makun/templates/akun/saya.html[m[36m:[m[32m44[m[36m:[m                    <span class="[1;31mavatar[m-thumb">{% include "[1;31mavatar[m.html" with n=2 %}</span>
+[35makun/templates/akun/saya.html[m[36m:[m[32m46[m[36m:[m                <label class="[1;31mavatar[m-option">
+[35makun/templates/akun/saya.html[m[36m:[m[32m47[m[36m:[m                    <input type="radio" name="[1;31mavatar[m" value="3" {% if pilih == "3" %}checked{% endif %}>
+[35makun/templates/akun/saya.html[m[36m:[m[32m48[m[36m:[m                    <span class="[1;31mavatar[m-thumb">{% include "[1;31mavatar[m.html" with n=3 %}</span>
+[35makun/templates/akun/saya.html[m[36m:[m[32m76[m[36m:[m        document.querySelectorAll('input[name="[1;31mavatar[m"]').forEach(function (radio) {
+[35makun/templates/akun/saya.html[m[36m:[m[32m78[m[36m:[m                document.getElementById('[1;31mavatar[m-besar').innerHTML = radio.nextElementSibling.innerHTML;
+[35makun/templatetags/akun_tags.py[m[36m:[m[32m8[m[36m:[mdef [1;31mavatar[m_url(user):
+[35makun/templatetags/akun_tags.py[m[36m:[m[32m13[m[36m:[m    return static(f"akun/[1;31mavatar[m/{gender}.png")
+[35makun/views.py[m[36m:[m[32m34[m[36m:[m        [1;31mavatar[m = request.POST.get('[1;31mavatar[m', '')
+[35makun/views.py[m[36m:[m[32m42[m[36m:[m        elif [1;31mavatar[m not in ('1', '2', '3'):
+[35makun/views.py[m[36m:[m[32m43[m[36m:[m            error = 'Pilih salah satu [1;31mavatar[m.'
+[35makun/views.py[m[36m:[m[32m48[m[36m:[m            profil.[1;31mavatar[m = int([1;31mavatar[m)
+[35mtemplates/base.html[m[36m:[m[32m19[m[36m:[m                <a class="[1;31mavatar[m" href="/saya/" aria-label="Profil saya">
+[35mtemplates/base.html[m[36m:[m[32m21[m[36m:[m                        {% include "[1;31mavatar[m.html" with n=user.profil.[1;31mavatar[m %}
+[35mtemplates/base.html[m[36m:[m[32m23[m[36m:[m                        {% include "[1;31mavatar[m.html" with n=1 %}
