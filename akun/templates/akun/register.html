@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar{% endblock %}
+
+{% block nav %}{% endblock %}
+
+{% block main_class %}auth-page{% endblock %}
+
+{% block content %}
+<h1 class="auth-logo">tolong<span>in</span></h1>
+<p class="auth-tagline">Saling bantu sesama civitas Fasilkom</p>
+
+<div class="auth-card">
+    <div class="auth-tabs">
+        <a href="/login/">Masuk</a>
+        <a href="/register/" class="active">Daftar</a>
+    </div>
+
+    <h2>Gabung yuk, teman Fasilkom!</h2>
+    <p class="auth-sub">Bikin akun dulu biar bisa saling bantu.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="field">
+            <label for="id_username">Username</label>
+            <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                <input type="text" name="username" id="id_username" placeholder="Pilih username" value="{{ form.username.value|default:'' }}" autofocus required>
+            </div>
+            {{ form.username.errors }}
+        </div>
+
+        <div class="field">
+            <label for="id_password1">Password</label>
+            <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input type="password" name="password1" id="id_password1" placeholder="Buat password" required>
+                <button type="button" class="toggle-pw" data-target="id_password1" aria-label="Tampilkan password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+            {{ form.password1.errors }}
+        </div>
+
+        <div class="field">
+            <label for="id_password2">Ulangi password</label>
+            <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input type="password" name="password2" id="id_password2" placeholder="Ketik ulang password" required>
+                <button type="button" class="toggle-pw" data-target="id_password2" aria-label="Tampilkan password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+            {{ form.password2.errors }}
+        </div>
+
+        <button type="submit" class="btn-submit">
+            Daftar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+    </form>
+
+    <p class="auth-note">Bantuan kecilmu, berarti besar.</p>
+</div>
+
+<div class="auth-footer">
+    <strong>Dari Fasilkom, untuk Fasilkom.</strong>
+    <span>Pinjam barang · Titip urusan · Saling bantu</span>
+</div>
+
+<script>
+    document.querySelectorAll('.toggle-pw').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        });
+    });
+</script>
+{% endblock %}
