@@ -1,0 +1,15 @@
+<html>
+    <h1>{{ post.judul }}</h1>
+    <p>{{ post.get_kategori_display }} · oleh {{ post.user }}</p>
+    <p>{{ post.detail }}</p>
+    {% if post.harga %}<p>Harga: Rp{{ post.harga }}</p>{% endif %}
+    <p>Sisa waktu: {{ post.sisa_detik }} detik</p>
+    <a href="{{ post.wa_link }}">Hubungi via WhatsApp</a>
+
+    {% if bisa_hapus %}
+    <form method="post" action="{% url 'mading:hapus' post.pk %}">
+    {% csrf_token %}
+    <button type="submit">Hapus</button>
+    </form>
+    {% endif %}
+</html>
