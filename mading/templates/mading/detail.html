@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'mading/mading.css' %}">{% endblock %}
+{% block title %}{{ post.judul }}{% endblock %}
 
-{% block heading %}{{ post.judul }}{% endblock %}
-{% block subheading %}{{ post.get_kategori_display }} · oleh {{ post.user.get_username }}{% endblock %}
+{% block page_head %}
+<div class="back-bar">
+  <a class="back-btn" href="{% url 'mading:daftar' %}" aria-label="Kembali">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </a>
+  <h1>Detail postingan</h1>
+</div>
+{% endblock %}
 
-{% block konten %}
-<a class="mading-kembali" href="{% url 'mading:daftar' %}">← Kembali ke Mading</a>
+{% block tabs %}{% endblock %}
+{% block fab %}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'mading/mading.css' %}">
 
 <article class="mading-kartu mading-kartu--{{ post.kategori }} {% if post.sisa_detik < 900 %}rendah{% endif %}"
          data-sisa="{{ post.sisa_detik }}" data-total="{{ post.durasi_detik }}" data-tetap>
@@ -19,6 +28,8 @@
     </span>
   </div>
 
+  <h2 class="mading-judul">{{ post.judul }}</h2>
+  <p class="mading-detail">oleh {{ post.user.get_username }}</p>
   {% if post.detail %}<p class="mading-detail mading-detail--penuh">{{ post.detail|linebreaksbr }}</p>{% endif %}
 
   <div class="mading-bar"><i></i></div>
@@ -32,12 +43,11 @@
 </article>
 
 {% if bisa_hapus %}
-<form method="post" action="{% url 'mading:hapus' post.pk %}"
-      onsubmit="return confirm('Hapus postingan ini?')">
+<form method="post" action="{% url 'mading:hapus' post.pk %}" onsubmit="return confirm('Hapus postingan ini?')">
   {% csrf_token %}
   <button type="submit" class="mading-hapus">Hapus postingan</button>
 </form>
 {% endif %}
-{% endblock %}
 
-{% block extra_js %}<script src="{% static 'mading/timer.js' %}"></script>{% endblock %}
+<script src="{% static 'mading/timer.js' %}"></script>
+{% endblock %}

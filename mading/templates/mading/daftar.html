@@ -1,12 +1,18 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'mading/mading.css' %}">{% endblock %}
+{% block title %}Mading Kilat{% endblock %}
 
-{% block heading %}Kabar kampus, jangan kelewat.{% endblock %}
-{% block subheading %}Ada yang seru, sebelum waktunya habis.{% endblock %}
+{% block page_head %}
+<div class="page-head">
+  <h1 class="page-title">Kabar kampus, jangan kelewat.</h1>
+  <p class="page-sub">Ada yang seru, sebelum waktunya habis.</p>
+</div>
+{% endblock %}
 
-{% block konten %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'mading/mading.css' %}">
+
 <div class="mading-chips">
   <a href="{% url 'mading:daftar' %}" class="mading-chip {% if not kategori_aktif %}aktif{% endif %}">Semua</a>
   {% for kode, nama in kategori_list %}
@@ -24,6 +30,6 @@
   <strong>Singkat tayangnya, besar manfaatnya.</strong>
   <span>Postingan hilang otomatis saat waktu habis.</span>
 </div>
-{% endblock %}
 
-{% block extra_js %}<script src="{% static 'mading/timer.js' %}"></script>{% endblock %}
+<script src="{% static 'mading/timer.js' %}"></script>
+{% endblock %}
