@@ -1,2 +1,6 @@
 test-file.txt
-test-folder/
+test-folder/ 
+__pycache__/ 
+*.pyc
+db.sqlite3
+venv/
