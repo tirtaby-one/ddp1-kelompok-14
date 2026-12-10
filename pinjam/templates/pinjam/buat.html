@@ -1,12 +1,16 @@
-
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Buat Postingan Pinjam{% endblock %}
+{% block title %}Bikin pinjaman{% endblock %}
 
 {% block page_head %}
-<div class="page-head">
-    <h1 class="page-title">Buat Postingan Pinjam</h1>
-    <p class="page-sub">Isi informasi barang yang ingin ditawarkan atau dibutuhkan.</p>
+<div class="back-bar">
+    <a class="back-btn" href="{% url 'pinjam:daftar' %}" aria-label="Kembali">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+        </svg>
+    </a>
+    <h1>Bikin pinjaman</h1>
 </div>
 {% endblock %}
 
@@ -14,18 +18,11 @@
 {% block fab %}{% endblock %}
 
 {% block content %}
-<div class="card">
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
+<link rel="stylesheet" href="{% static 'pinjam/pinjam.css' %}">
 
-        <button type="submit" class="btn btn-block">
-            Buat Postingan
-        </button>
-    </form>
-</div>
-
-<a href="{% url 'pinjam:daftar' %}" class="btn btn-block">
-    Kembali ke Daftar
-</a>
+<form method="post" class="pinjam-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-block btn-danger">Pasang</button>
+</form>
 {% endblock %}

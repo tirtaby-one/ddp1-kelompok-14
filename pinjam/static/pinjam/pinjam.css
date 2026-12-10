@@ -1,0 +1,41 @@
+.pinjam-form p {
+    margin: 0 0 14px;
+}
+
+.pinjam-form label {
+    display: block;
+    font-weight: 700;
+    font-size: .8rem;
+    margin-bottom: 6px;
+}
+
+.pinjam-form input,
+.pinjam-form select,
+.pinjam-form textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text, #1f2a44);
+    padding: 12px 14px;
+    border: 1px solid var(--border, #e1e8f5);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.pinjam-form textarea {
+    min-height: 80px;
+}
+
+.pinjam-form .helptext {
+    display: block;
+    font-size: .75rem;
+    color: var(--muted, #7a869f);
+    margin-top: 4px;
+}
+
+.pinjam-form .errorlist {
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+    color: var(--accent, #ee6a78);
+    font-size: .78rem;
+}
