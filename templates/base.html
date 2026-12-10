@@ -48,11 +48,11 @@
         {% block bottomnav %}
         {% if user.is_authenticated %}
         <nav class="bottom-nav">
-            <a href="/pinjam/" class="{% if '/pinjam/' in request.path or '/jastip/' in request.path or '/mading/' in request.path %}active{% endif %}">
+            <a href="/pinjam/" class="{% if '/baru/' not in request.path %}{% if '/pinjam/' in request.path or '/jastip/' in request.path or '/mading/' in request.path %}active{% endif %}{% endif %}">
                 <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
                 Beranda
             </a>
-            <a href="{% if '/jastip/' in request.path %}/jastip/baru/{% elif '/mading/' in request.path %}/mading/baru/{% else %}/pinjam/baru/{% endif %}">
+            <a href="{% if '/jastip/' in request.path %}/jastip/baru/{% elif '/mading/' in request.path %}/mading/baru/{% else %}/pinjam/baru/{% endif %}" class="{% if '/baru/' in request.path %}active{% endif %}">
                 <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
                 Bikin
             </a>

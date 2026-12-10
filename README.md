@@ -1,14 +1,14 @@
-# ddp1-kelompok-14
+# tolongin
+#### Dibuat untuk memenuhi Tugas Kelompok DDP1
+#### Oleh kelompok 14
 
 Aplikasi web untuk saling bantu antar mahasiswa di lingkungan kampus. Proyek akhir mata kuliah Dasar-Dasar Pemrograman kelompok 14.
-
-> **Status:** tahap perencanaan. Dokumen ini adalah panduan struktur program untuk seluruh anggota tim. Kalau ada keputusan yang berubah, **update dokumen ini** supaya tetap jadi acuan.
 
 ---
 
 ## 1. Ide singkat
 
-(name_placeholder) punya tiga fitur:
+tolongin punya tiga fitur:
 
 | Fitur | Tujuan |
 |---|---|
@@ -23,13 +23,11 @@ Kontak antar pengguna **tidak pakai fitur chat sendiri**. Tombol "Hubungi" membu
 ## 2. Teknologi (Rancangan awal)
 
 - **Python 3** + **Django** (kerangka web)
-- **Django ORM** + **SQLite** (database bawaan, satu file `db.sqlite3`)
 - **Django Template Language** (template HTML bawaan Django)
 - **Django Auth** (sistem login, hash password, dan session sudah bawaan)
-- **CSS + sedikit JavaScript** (tanpa framework frontend)
-- Opsional kalau sempat: **htmx** untuk tombol aksi tanpa reload halaman
+- **CSS + JavaScript** (tanpa framework frontend)
 
-Alasan: Django sudah menyediakan login, form, validasi, proteksi keamanan dasar, dan halaman admin, jadi kita tidak perlu menulis semuanya dari nol.
+Django sudah menyediakan login, form, validasi, proteksi keamanan dasar, dan halaman admin, jadi tidak perlu menulis semuanya dari nol.
 
 ---
 
@@ -154,7 +152,7 @@ Django mencatat perubahan tabel dalam file migrasi (`makemigrations`, lalu `migr
 
 ## 6. Peta alamat
 
-Alamat diakhiri `/` sesuai kebiasaan Django. Aksi yang mengubah data **harus POST**, bukan GET.
+Alamat diakhiri `/` sesuai \\ Django. Aksi yang mengubah data **harus berupa POST**.
 
 | Alamat | Metode | Fungsi | Login? |
 |---|---|---|---|
@@ -196,7 +194,7 @@ Alamat diakhiri `/` sesuai kebiasaan Django. Aksi yang mengubah data **harus POS
 5. **Pesan error harus jelas** (misalnya "Username sudah dipakai", bukan "Gagal"). Manfaatkan validasi bawaan `forms.py`.
 6. **Jangan commit** `SECRET_KEY` asli, file `db.sqlite3`, atau folder `venv/`. Semuanya masuk `.gitignore`.
 7. **Semua teks tampilan dalam bahasa Indonesia**, kalimat aktif dan singkat. Nama tombol konsisten (misalnya selalu "Aku yang beliin", jangan berganti jadi "Ambil").
-8. **Mobile-first:** diuji di layar HP dulu, baru desktop.
+8. **Mobile-version** target pengguna adalah .
 9. **Halaman admin Django** (`/admin/`) boleh dipakai untuk mengecek isi database saat pengembangan, bukan sebagai fitur untuk pengguna.
 
 ---
@@ -205,9 +203,9 @@ Alamat diakhiri `/` sesuai kebiasaan Django. Aksi yang mengubah data **harus POS
 
 | Anggota | Tanggung jawab | Folder utama |
 |---|---|---|
-| **A** (isi nama) | Setup proyek, model `Post` dan `User`, migrasi, dan **Mading Kilat** | `core/`, `config/`, `mading/` |
-| **B** (isi nama) | **Titip & Pinjam** dan **Jastip** | `pinjam/`, `jastip/` |
-| **C** (isi nama) | **Login/registrasi**, `base.html`, CSS umum, README, testing | `akun/`, `templates/`, `static/` |
+| **A** Tirta Bayu Laksmana | Model `Post` dan `User`, **Jastip** dan **Mading Kilat** | `core/`, `mading/`, `jastip/` |
+| **B** Muhammad Syahfal Dandi Permana | **Titip & Pinjam** | `pinjam/` |
+| **C** Fildza Hasnalia Nabila | Setup proyek, **Login/registrasi**, `base.html`, CSS umum, README, testing | `config/`, `akun/`, `templates/`, `static/` |
 
 Kalau butuh mengubah file milik orang lain, bilang dulu di grup atau buat Issue.
 
@@ -226,9 +224,10 @@ Kalau butuh mengubah file milik orang lain, bilang dulu di grup atau buat Issue.
 
 ## 10. Urutan pengerjaan
 
-- [ ] **Tahap 1 (paralel):** A membuat proyek Django, app-app kosong, model `User` dan `Post`, lalu migrasi pertama. C membuat `base.html`, CSS umum, dan login. Selesaikan dan push tahap ini lebih dulu supaya yang lain bisa mulai.
+- [ ] **Tahap 1:** C membuat proyek Django, app-app kosong.
+- [ ] **Tahap 2:** A membuat model `User` dan `Post`, lalu migrasi pertama. C membuat `base.html`, CSS umum, dan login. Selesaikan dan push tahap ini lebih dulu supaya yang lain bisa mulai.
 - [ ] **Tahap 2 (paralel):** A mengerjakan Mading, B mengerjakan Pinjam dan Jastip, masing-masing di branch sendiri.
-- [ ] **Tahap 3:** gabung semua, tes bersama (coba semua alur dari HP), rapikan tampilan.
+- [ ] **Tahap 3:** gabung semua, tes bersama (coba semua alur dengan mode HP), rapikan tampilan.
 - [ ] **Tahap 4:** perbarui README (cara menjalankan, screenshot), siapkan presentasi.
 
 ---
@@ -250,9 +249,9 @@ Kalau butuh mengubah file milik orang lain, bilang dulu di grup atau buat Issue.
 
 Hanya dikerjakan kalau semua di atas sudah selesai:
 
-- Verifikasi email kampus
-- Fitur "lupa password"
-- Notifikasi saat postingan diambil
-- Pencarian dan pengurutan
-- Foto pada postingan
-- htmx untuk aksi tanpa reload
+- ~~Verifikasi email kampus~~
+- ~~Fitur "lupa password"~~
+- ~~Notifikasi saat postingan diambil~~
+- ~~Pencarian dan pengurutan~~
+- ~~Foto pada postingan~~
+- ~~htmx untuk aksi tanpa reload~~
